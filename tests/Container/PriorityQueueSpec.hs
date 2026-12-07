@@ -9,7 +9,7 @@ import Clash.Prelude (Signal, Vec(..), BitVector, Index, Signed, Unsigned, SFixe
 import GHC.Generics
 import Test.Hspec
 import Test.QuickCheck hiding (sample)
-import Data.Default
+import Clash.Prelude (Default(..))
 
 import Data.Set (Set)
 import qualified Data.Set as Set

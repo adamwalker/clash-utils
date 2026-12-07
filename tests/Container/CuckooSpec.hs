@@ -17,7 +17,7 @@ import Data.Map (Map)
 import Data.Tuple.All
 import qualified Data.ByteString as BS
 import Data.Digest.CRC32
-import Data.Default
+import Clash.Prelude (Default(..))
 import Data.Word
 import GHC.Generics
 

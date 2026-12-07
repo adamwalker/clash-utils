@@ -1,3 +1,5 @@
+{-# LANGUAGE CPP #-}
+
 module Clash.DSP.FFT.Burst (
     burstFFT
 ) where
@@ -29,7 +31,14 @@ addressGenerator = (stage, index, twiddleAddress, parity, address0, address1)
     --
     --Top level counter for the FFT process
     --
+    --The width must match the bit size of the `Index (nBits + 1)` stage
+    --that `bitCoerce` splits off. Clash 1.10 changed that bit size from
+    --`CLog 2 n` to `CLogWZ 2 n 0`.
+#if MIN_VERSION_clash_prelude(1,10,0)
+    counter :: Signal dom (Unsigned (CLogWZ 2 (nBits + 1) 0 + nBits))
+#else
     counter :: Signal dom (Unsigned (CLog 2 (nBits + 1) + nBits))
+#endif
     counter = count 0 (pure True)
 
     --
