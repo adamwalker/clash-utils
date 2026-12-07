@@ -171,7 +171,9 @@ Test-Suite test
         cereal                     >=0.5 && <0.6,
         hspec                      >=2.4 && < 3,
         hspec-discover             >=2.4 && < 3,
-        hashable                   >=1.2 && <1.6,
+        -- The Cuckoo tests fail with hashable 1.4.3.0 and 1.4.4.0 (their hashWithSalt
+        -- spreads the low bits poorly). They pass with 1.4.5.0 up to 1.5.1.0.
+        hashable                   >=1.2 && <1.4.3 || >=1.4.5 && <1.6,
         tuple,
         bytestring,
         cryptonite,
