@@ -4,7 +4,6 @@ import qualified Clash.Prelude as Clash
 import Clash.Prelude (Signal, Vec(..), BitVector, Index, Signed, Unsigned, SFixed, Bit, SNat(..),
                       simulate, simulate_lazy, listToVecTH, KnownNat, pack, unpack, (++#), mealy, mux, bundle, unbundle, 
                       HiddenClockResetEnable, System)
-import GHC.TypeLits
 import Test.Hspec
 import Test.QuickCheck
 

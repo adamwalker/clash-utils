@@ -7,7 +7,7 @@ import Clash.Prelude (Signal, Vec(..), BitVector, Index, Signed, Unsigned, SFixe
 import Test.Hspec
 import Test.QuickCheck
 
-import Data.Default
+import Clash.Prelude (Default(..))
 import Clash.Stream.FieldExtract
 
 streamBytes :: [BitVector 8] -> [BitVector 32]
